@@ -1,7 +1,7 @@
 {
   "name": "global-temperature-daily",
   "title": "Daily Global Temperature Since 1940 (ERA5)",
-  "description": "The hottest day on record for the planet was 22 July 2024, at a global average of 17.16°C, and on 28 November 2026 the world was 1.39°C warmer than normal for the date, the biggest margin since records began in 1940. Daily global mean near-surface air temperature since 1 January 1940, with the 1991-2020 average for each day and the difference from it, from the Copernicus Climate Change Service's ERA5 reanalysis. Updated weekly.",
+  "description": "The hottest day on record for the planet was 22 July 2024, at a global average of 17.16°C, and on 28 November 2026 the world was 1.39°C warmer than the 1991-2020 average for the date, the biggest margin since records began in 1940. Daily global mean near-surface air temperature since 1 January 1940, with the 1991-2020 average for each day and the difference from it, from the Copernicus Climate Change Service's ERA5 reanalysis. Updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -88,7 +88,7 @@
           {
             "name": "complete_year",
             "type": "boolean",
-            "description": "False for the current year."
+            "description": "False for a year that is not yet over."
           }
         ],
         "primaryKey": [
@@ -141,7 +141,7 @@
     {
       "name": "annual-anomaly",
       "title": "The last decade was about 1.1°C warmer than the 1940s",
-      "description": "Global mean near-surface air temperature each complete year, difference from the 1991-2020 average, °C, 1940 to the last complete year.",
+      "description": "Global mean near-surface air temperature each year, difference from the 1991-2020 average, °C, 1940 to date (the current year so far).",
       "resourceName": "annual",
       "specType": "plot",
       "spec": {
@@ -172,13 +172,7 @@
             "x": "year",
             "y": "anomaly_1991_2020",
             "stroke": "#111827",
-            "tip": true,
-            "filter": [
-              {
-                "field": "complete_year",
-                "eq": true
-              }
-            ]
+            "tip": true
           }
         ]
       }

@@ -22,6 +22,7 @@ with open(os.path.join(D, "annual.csv"), "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["year", "temperature", "anomaly_1991_2020", "days", "complete_year"])
     for y, v in sorted(by_year.items()):
-        complete = len(v) >= 365 and not last.startswith(str(y)) or last.endswith("12-31")
+        days_in_year = 366 if y % 4 == 0 and (y % 100 or y % 400 == 0) else 365
+        complete = len(v) == days_in_year
         w.writerow([y, f"{sum(t for t, _ in v) / len(v):.3f}", f"{sum(a for _, a in v) / len(v):.3f}", len(v), "true" if complete else "false"])
 print(len(daily), daily[0][0], last)
