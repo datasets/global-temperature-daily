@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="minimum-scale=1, initial-scale=1, width=device-width, user-scalable=no"
+    />
+
+    <!-- Route-dependent tags (title, description, canonical, robots, social
+         card text). Filled from src/lib/seo.ts at build time, once per route,
+         and kept in step on client-side navigation. -->
+    <!-- page-meta -->
+    <title>Climate Pulse – Near real-time updates of global climate variables</title>
+    <meta name="description" content="Near real-time global air and sea surface temperatures and El Niño monitoring from ERA5, with interactive maps and charts from the Copernicus Climate Change Service (C3S)." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://pulse.climate.copernicus.eu/" />
+    <meta property="og:title" content="Climate Pulse – Near real-time updates of global climate variables" />
+    <meta property="og:description" content="Near real-time global air and sea surface temperatures and El Niño monitoring from ERA5, with interactive maps and charts from the Copernicus Climate Change Service (C3S)." />
+    <meta property="og:url" content="https://pulse.climate.copernicus.eu/" />
+    <meta name="twitter:title" content="Climate Pulse – Near real-time updates of global climate variables" />
+    <meta name="twitter:description" content="Near real-time global air and sea surface temperatures and El Niño monitoring from ERA5, with interactive maps and charts from the Copernicus Climate Change Service (C3S)." />
+    <!-- /page-meta -->
+
+    <meta name="keywords" content="climate change, global temperature, sea surface temperature, air temperature, ERA5, reanalysis, climate monitoring, climate data, Copernicus, C3S, ECMWF, El Niño, La Niña, ENSO, El Niño monitoring, Niño 3.4, Niño 1+2, Niño 3, Niño 4, tropical Pacific sea surface temperature" />
+    <meta name="author" content="Copernicus Climate Change Service (C3S)" />
+    <meta name="publisher" content="European Centre for Medium-Range Weather Forecasts (ECMWF)" />
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+
+    <!-- Icons and installability -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#941333" />
+    <meta name="application-name" content="Climate Pulse" />
+    <meta name="apple-mobile-web-app-title" content="Climate Pulse" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Social cards. The per-route title, description and URL are in the
+         page-meta block above. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Climate Pulse" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://pulse.climate.copernicus.eu/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Climate Pulse logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@CopernicusECMWF" />
+    <meta name="twitter:image" content="https://pulse.climate.copernicus.eu/og-image.png" />
+
+    <!-- Data and analytics hosts, so the first map tiles and the tracker
+         don't wait on DNS and TLS. -->
+    <link rel="preconnect" href="https://sites.ecmwf.int" crossorigin />
+    <link rel="dns-prefetch" href="https://analytics.copernicus.eu" />
+
+    <!-- Structured data. A data block, not a script, so the CSP doesn't
+         need to allow it. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Climate Pulse",
+        "alternateName": "C3S Climate Pulse",
+        "description": "Near real-time global air and sea surface temperatures and El Niño monitoring from ERA5, with interactive maps and charts from the Copernicus Climate Change Service (C3S).",
+        "url": "https://pulse.climate.copernicus.eu/",
+        "image": "https://pulse.climate.copernicus.eu/og-image.png",
+        "screenshot": [
+          "https://pulse.climate.copernicus.eu/images/timeseries-light.png",
+          "https://pulse.climate.copernicus.eu/images/globe-light.png"
+        ],
+        "applicationCategory": "ScienceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebGL.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "inLanguage": "en-GB",
+        "datePublished": "2024-02-28",
+        "keywords": "climate change, global temperature, sea surface temperature, air temperature, ERA5, reanalysis, climate monitoring, Copernicus, C3S, ECMWF, El Niño, La Niña, ENSO, El Niño monitoring, Niño 3.4, Niño 1+2, Niño 3, Niño 4, tropical Pacific sea surface temperature",
+        "isBasedOn": {
+          "@type": "Dataset",
+          "name": "ERA5 hourly data on single levels from 1940 to present",
+          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Copernicus Climate Change Service (C3S)",
+          "url": "https://climate.copernicus.eu",
+          "logo": "https://pulse.climate.copernicus.eu/logos/c3s-positive.webp",
+          "parentOrganization": {
+            "@type": "Organization",
+            "name": "Copernicus Programme / European Commission",
+            "url": "https://www.copernicus.eu"
+          }
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "European Centre for Medium-Range Weather Forecasts (ECMWF)",
+          "url": "https://www.ecmwf.int",
+          "description": "Implements and operates the Copernicus Climate Change Service on behalf of the European Commission."
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-WXmOSLsO.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CqynaIX6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Shown only without JavaScript: says what the site is and links the
+         static pages, rather than leaving an empty page. -->
+    <noscript>
+      <main style="font-family: sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5">
+        <h1>Climate Pulse</h1>
+        <p>
+          Near real-time daily global air and sea surface temperatures, and sea
+          surface temperatures in the El Niño monitoring regions, from the ERA5
+          reanalysis. From the Copernicus Climate Change Service (C3S), implemented
+          by ECMWF.
+        </p>
+        <p>The interactive maps and charts need JavaScript. Please enable it to use Climate Pulse.</p>
+        <ul>
+          <li><a href="/about">About Climate Pulse</a></li>
+          <li><a href="/faqs">Frequently asked questions</a></li>
+          <li><a href="/credits">Credits and citation</a></li>
+          <li><a href="/changelog">Changelog</a></li>
+        </ul>
+      </main>
+    </noscript>
+  </body>
+</html>

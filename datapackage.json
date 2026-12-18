@@ -1,0 +1,187 @@
+{
+  "name": "global-temperature-daily",
+  "title": "Daily Global Temperature Since 1940 (ERA5)",
+  "description": "The hottest day on record for the planet was 22 July 2024, at a global average of 17.16°C, and on 28 November 2026 the world was 1.39°C warmer than normal for the date, the biggest margin since records began in 1940. Daily global mean near-surface air temperature since 1 January 1940, with the 1991-2020 average for each day and the difference from it, from the Copernicus Climate Change Service's ERA5 reanalysis. Updated weekly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "daily global temperature",
+    "hottest day on record",
+    "ERA5",
+    "Copernicus Climate Pulse",
+    "global surface air temperature",
+    "temperature anomaly 1991-2020",
+    "global warming daily data",
+    "record warm days",
+    "Copernicus Climate Change Service",
+    "global mean temperature since 1940"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "ERA5 is released under the Copernicus CC-BY licence (Climate Data Store); credit \"Copernicus Climate Change Service (C3S)\". Climate Pulse publishes this series from ERA5.",
+      "path": "https://cds.climate.copernicus.eu/licences/cc-by"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Copernicus Climate Change Service (C3S) / ECMWF, Climate Pulse: daily ERA5 global 2m temperature series",
+      "path": "https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv"
+    },
+    {
+      "title": "Copernicus Climate Pulse",
+      "path": "https://pulse.climate.copernicus.eu/"
+    },
+    {
+      "title": "ERA5 hourly data on single levels (Climate Data Store)",
+      "path": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "daily": {
+          "key": "date",
+          "dateField": "date",
+          "minRows": 31700
+        },
+        "annual": {
+          "key": "year",
+          "minRows": 87
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "Annual global mean temperature and anomaly, 1940 to date",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "description": "Mean of the daily global temperatures, degrees Celsius (for the current year, only the days so far, so not comparable)."
+          },
+          {
+            "name": "anomaly_1991_2020",
+            "type": "number",
+            "description": "Mean of the daily differences from the 1991-2020 average for each day, degrees Celsius."
+          },
+          {
+            "name": "days",
+            "type": "integer",
+            "description": "Days with data."
+          },
+          {
+            "name": "complete_year",
+            "type": "boolean",
+            "description": "False for the current year."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "Daily global mean near-surface air temperature since 1940",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day (UTC)."
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "description": "Global mean 2-metre air temperature, from hourly ERA5 values 00-23 UTC, degrees Celsius."
+          },
+          {
+            "name": "climatology_1991_2020",
+            "type": "number",
+            "description": "1991-2020 average for that day of the year, degrees Celsius."
+          },
+          {
+            "name": "anomaly_1991_2020",
+            "type": "number",
+            "description": "Difference from the 1991-2020 average for that day, degrees Celsius."
+          },
+          {
+            "name": "preliminary",
+            "type": "boolean",
+            "description": "True for the latest days, which change slightly once final ERA5 data arrive (about three days behind real time)."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual-anomaly",
+      "title": "The last decade was about 1.1°C warmer than the 1940s",
+      "description": "Global mean near-surface air temperature each complete year, difference from the 1991-2020 average, °C, 1940 to the last complete year.",
+      "resourceName": "annual",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Difference from 1991-2020 average (°C)"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "v": 0
+              }
+            ],
+            "y": "v",
+            "stroke": "#8b929d",
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "anomaly_1991_2020",
+            "stroke": "#111827",
+            "tip": true,
+            "filter": [
+              {
+                "field": "complete_year",
+                "eq": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
