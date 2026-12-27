@@ -1,4 +1,4 @@
-How hot is the planet today, compared with any day since 1940? This dataset gives the global average near-surface air temperature for every day since 1 January 1940, with the 1991-2020 average for that day and the difference from it, from the Copernicus Climate Change Service's ERA5 reanalysis, plus annual averages. It is updated weekly.
+By mid-December 2026, 145 days had been hotter than any day before 2023. This dataset gives the global average near-surface air temperature for every day since 1 January 1940, with the 1991-2020 average for that day and the difference from it, from the Copernicus Climate Change Service's ERA5 reanalysis, plus annual averages. It is updated weekly.
 
 ## What stands out
 
